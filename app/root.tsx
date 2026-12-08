@@ -1,12 +1,22 @@
+// app/root.tsx
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
-import type { LinksFunction } from 'react-router';
+import type { LinksFunction, MetaFunction } from 'react-router';
 import stylesheet from './app.css?url';
-import Header from './components/layout/Header';
-import Footer from './components/layout/Footer';
 
 export const links: LinksFunction = () => [
   { rel: 'stylesheet', href: stylesheet },
 ];
+
+export const meta: MetaFunction = () => {
+  return [
+    { title: 'Dara 2.0 - Media Company' },
+    {
+      name: 'description',
+      content:
+        'Dara 2.0 is a leading media company offering video production, photography, and digital marketing services.',
+    },
+  ];
+};
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,11 +27,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="flex flex-col min-h-screen">
-        <Header />
-        <main className="grow">{children}</main>{' '}
-        {/* 'flex-grow' ወደ 'grow' ተቀይሯል */}
-        <Footer />
+      <body>
+        {children} {/* Header እና Footer በMainLayout ውስጥ ስለሚገኙ እዚህ አያስፈልጉም */}
         <ScrollRestoration />
         <Scripts />
       </body>
