@@ -8,5 +8,5 @@ export async function requireAuth(request: Request) {
   if (!userId) {
     throw redirect('/login');
   }
-  return { userId, roleId: session.get('roleId') };
+  return { userId: userId as number, roleId: session.get('roleId') as number };
 }
