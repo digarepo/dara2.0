@@ -1,6 +1,5 @@
-// db/connection.ts
+// app/db/connection.ts
 /// <reference types="node" />
-
 import mysql from 'mysql2/promise';
 
 export const pool = mysql.createPool({
@@ -12,3 +11,7 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
 });
+
+export async function getConnection() {
+  return pool.getConnection();
+}
