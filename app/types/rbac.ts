@@ -1,5 +1,4 @@
 // app/types/rbac.ts
-
 export type Role = 'admin' | 'editor' | 'viewer';
 
 export type Permission =
